@@ -1,0 +1,23 @@
+{
+  "name": "bastion-vale",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first tactical tower defense game built for web testing, GitHub Pages, and future iOS/Android Capacitor release.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "build:standalone": "SINGLEFILE=1 vite build --outDir dist-standalone",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "mobile:sync": "npm run build && npx cap sync"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.2.0",
+    "vitest": "^3.0.9"
+  }
+}

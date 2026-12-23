@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#232a24" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Bastion Vale — 모바일 원핸드 전략 타워디펜스 게임. 웹 테스트 및 향후 iOS/Android 출시 대응."
+    />
+    <title>Bastion Vale — 모바일 전략 타워디펜스</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c3d2d'/%3E%3Cpath d='M18 48V24h5v4h5v-4h8v4h5v-4h5v24H18z' fill='%23ece2cd'/%3E%3Cpath d='M32 10l7 10H25l7-10z' fill='%23d9a441'/%3E%3C/svg%3E"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <div class="device-frame">
+        <!-- Top Status HUD -->
+        <header id="top-hud" class="top-hud" aria-label="전투 현황">
+          <div class="stat-group">
+            <div class="stat-chip stat-lives" id="hud-lives" title="성채 체력">
+              <span class="stat-icon" aria-hidden="true">♥</span>
+              <span id="lives-value">20</span>
+            </div>
+            <div class="stat-chip stat-gold" id="hud-gold" title="보유 골드">
+              <span class="stat-icon" aria-hidden="true">●</span>
+              <span id="gold-value">220</span>
+            </div>
+            <div class="stat-chip stat-wave" id="hud-wave" title="현재 웨이브">
+              <span class="stat-label">W</span>
+              <span id="wave-value">0/12</span>
+            </div>
+          </div>
+
+          <div class="hud-actions">
+            <button id="btn-speed" class="icon-btn" type="button" aria-label="배속 전환">1x</button>
+            <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+            <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지">❚❚</button>
+          </div>
+        </header>
+
+        <!-- Tactile Battlefield Stage -->
+        <section class="battlefield-wrap" aria-label="전장">
+          <canvas id="game-canvas" width="540" height="780"></canvas>
+          <div id="wave-banner" class="wave-banner hidden" role="status" aria-live="polite"></div>
+          <div id="targeting-banner" class="targeting-banner hidden">
+            유성 포격 지점을 전장에서 탭하세요
+            <button id="btn-cancel-meteor" class="mini-cancel-btn" type="button">취소</button>
+          </div>
+
+          <!-- Stage Select / Title Overlay -->
+          <div id="menu-overlay" class="overlay-screen">
+            <div class="menu-card">
+              <div class="brand-crest" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="44" height="44">
+                  <rect width="64" height="64" rx="16" fill="#2d3e2e" />
+                  <path
+                    d="M18 48V24h5v4h5v-4h8v4h5v-4h5v24H18z"
+                    fill="#ece2cd"
+                    stroke="#1e241f"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M32 10l7 10H25l7-10z" fill="#d9a441" stroke="#1e241f" stroke-width="2" />
+                </svg>
+              </div>
+              <h1 class="game-title">Bastion Vale</h1>
+              <p class="game-subtitle">고원 성채를 수호하는 원핸드 전략 타워디펜스</p>
+
+              <div id="stage-list" class="stage-list" role="radiogroup" aria-label="스테이지 선택"></div>
+
+              <button id="btn-start-stage" class="primary-cta" type="button">전장 출격</button>
+              <p class="menu-footnote">웹 즉시 테스트 · 추후 iOS/Android Capacitor 빌드 대응</p>
+            </div>
+          </div>
+
+          <!-- Pause / Result Overlay -->
+          <div id="modal-overlay" class="overlay-screen hidden">
+            <div class="modal-card">
+              <div id="modal-stars" class="modal-stars hidden" aria-label="획득 별점"></div>
+              <h2 id="modal-title" class="modal-title">일시정지</h2>
+              <p id="modal-desc" class="modal-desc">전투가 잠시 멈춰 있습니다.</p>
+
+              <div id="modal-stats" class="modal-stats"></div>
+
+              <div class="modal-actions">
+                <button id="btn-modal-primary" class="primary-cta" type="button">계속하기</button>
+                <button id="btn-modal-retry" class="secondary-cta" type="button">다시 도전</button>
+                <button id="btn-modal-menu" class="ghost-cta" type="button">스테이지 선택</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Thumb-Zone Control Deck -->
+        <footer id="bottom-deck" class="bottom-deck" aria-label="타워 및 스킬 조작">
+          <!-- Default Build Mode Panel -->
+          <div id="build-panel" class="deck-panel">
+            <div class="deck-top-row">
+              <button id="btn-next-wave" class="wave-cta" type="button">웨이브 시작</button>
+              <button id="btn-meteor" class="skill-btn" type="button">
+                <span class="skill-fill" id="meteor-fill"></span>
+                <span class="skill-label" id="meteor-label">☄ 유성 포격</span>
+              </button>
+            </div>
+
+            <div id="tower-dock" class="tower-dock" aria-label="타워 건설 선택"></div>
+            <p id="deck-hint" class="deck-hint">석조 발판이나 타워 카드를 탭해 방어선을 구축하세요</p>
+          </div>
+
+          <!-- Selected Tower Inspector Panel -->
+          <div id="inspector-panel" class="deck-panel hidden">
+            <div class="inspector-header">
+              <div>
+                <span id="insp-name" class="insp-name">궁수 감시탑</span>
+                <span id="insp-level" class="insp-level">Lv.1</span>
+                <span id="insp-kills" class="insp-kills">처치 0</span>
+              </div>
+              <button id="btn-close-inspector" class="icon-btn small" type="button" aria-label="닫기">✕</button>
+            </div>
+
+            <div id="insp-stats" class="insp-stats"></div>
+
+            <div class="inspector-actions">
+              <button id="btn-priority" class="insp-btn priority" type="button">타겟: 선두</button>
+              <button id="btn-upgrade" class="insp-btn upgrade" type="button">강화 85G</button>
+              <button id="btn-sell" class="insp-btn sell" type="button">판매 +45G</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

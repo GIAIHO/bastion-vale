@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-standalone/
+.DS_Store
+*.log
+ios/
+android/
+.env
+.env.*

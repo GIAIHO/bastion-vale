@@ -1,0 +1,18 @@
+{
+  "name": "Bastion Vale — Tactical Tower Defense",
+  "short_name": "Bastion Vale",
+  "description": "모바일 원핸드 전략 타워디펜스 게임",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d241e",
+  "theme_color": "#263028",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
